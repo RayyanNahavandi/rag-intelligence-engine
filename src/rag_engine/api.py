@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from typing import Annotated
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel, Field
@@ -50,7 +51,7 @@ def health() -> dict[str, str]:
 
 
 @app.post("/documents")
-async def upload_document(file: UploadFile = File(...)) -> dict[str, str | int]:
+async def upload_document(file: Annotated[UploadFile, File()]) -> dict[str, str | int]:
     filename = file.filename or "upload"
     content = await file.read(settings.max_upload_bytes + 1)
     if len(content) > settings.max_upload_bytes:
