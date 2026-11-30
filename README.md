@@ -33,7 +33,7 @@ Copy-Item .env.example .env
 docker compose up --build
 ~~~
 
-The Docker image installs the embedding extra. The API runs at http://localhost:8000. Interactive docs are at http://localhost:8000/docs.
+The API runs at http://localhost:8000. Interactive docs are at http://localhost:8000/docs.
 
 ## Try it
 
@@ -71,11 +71,9 @@ The optional cross-encoder reranker is a second-stage step. It scores the query 
 - \`src/rag_engine/retrieval.py\`: semantic search, lexical search, fusion, reranking
 - \`src/rag_engine/answering.py\`: grounded answer generation
 - \`src/rag_engine/api.py\`: HTTP endpoints
-- \`tests/\`: unit tests that do not need a database or API key
+- \`tests/\`: unit tests
 
 ## Development
-
-For linting and unit tests without installing PyTorch:
 
 ~~~powershell
 python -m venv .venv
@@ -83,13 +81,6 @@ python -m venv .venv
 pip install -e ".[dev]"
 pytest
 ruff check .
-~~~
-
-To run the API directly outside Docker, install the embedding extra too:
-
-~~~powershell
-pip install -e ".[dev,embeddings]"
-uvicorn rag_engine.api:app --reload
 ~~~
 
 ## Known gaps
