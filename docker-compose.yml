@@ -17,13 +17,10 @@ services:
 
   api:
     build: .
+    env_file:
+      - .env
     environment:
       DATABASE_URL: postgresql+psycopg://rag:rag@db:5432/rag
-      ANTHROPIC_API_KEY: \${ANTHROPIC_API_KEY:-}
-      ANTHROPIC_MODEL: \${ANTHROPIC_MODEL:-claude-sonnet-4-20250514}
-      EMBEDDING_MODEL: \${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
-      CHUNK_SIZE_WORDS: \${CHUNK_SIZE_WORDS:-180}
-      CHUNK_OVERLAP_WORDS: \${CHUNK_OVERLAP_WORDS:-30}
     ports:
       - "8000:8000"
     depends_on:
