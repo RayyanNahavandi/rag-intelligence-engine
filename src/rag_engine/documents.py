@@ -1,9 +1,8 @@
-# ruff: noqa: I001
 from io import BytesIO
 from pathlib import PurePath
 
-from docx import Document as WordDocument
 from pypdf import PdfReader
+from docx import Document as WordDocument
 
 
 SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
