@@ -1,12 +1,13 @@
 from functools import lru_cache
 
-from sentence_transformers import SentenceTransformer
-
 from rag_engine.config import settings
 
 
 @lru_cache
-def get_embedding_model() -> SentenceTransformer:
+def get_embedding_model():
+    # Load PyTorch and Sentence Transformers only when the first embedding is requested.
+    from sentence_transformers import SentenceTransformer
+
     return SentenceTransformer(settings.embedding_model)
 
 

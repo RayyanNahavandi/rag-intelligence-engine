@@ -13,7 +13,7 @@ RUN apt-get update \
 COPY pyproject.toml README.md ./
 COPY src ./src
 
-RUN pip install .
+RUN pip install ".[embeddings]"
 
 EXPOSE 8000
 

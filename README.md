@@ -16,8 +16,8 @@ I am building this in steps. The current baseline covers document parsing, chunk
 8. Ask Claude to answer from the retrieved passages and return source metadata.
 
 There are two query paths:
-- `POST /retrieve` returns ranked passages without calling an LLM. This is useful for inspecting retrieval and running repeatable evaluations.
-- `POST /ask` sends the retrieved passages to Claude and returns an answer with source metadata.
+- \`POST /retrieve\` returns ranked passages without calling an LLM. This is useful for inspecting retrieval and running repeatable evaluations.
+- \`POST /ask\` sends the retrieved passages to Claude and returns an answer with source metadata.
 
 The first version uses a simple word-based chunker. I want to benchmark alternatives before adding more complicated parsing or chunking logic.
 
@@ -33,7 +33,7 @@ Copy-Item .env.example .env
 docker compose up --build
 ~~~
 
-The API runs at http://localhost:8000. Interactive docs are at http://localhost:8000/docs.
+The Docker image installs the embedding extra. The API runs at http://localhost:8000. Interactive docs are at http://localhost:8000/docs.
 
 ## Try it
 
@@ -43,7 +43,7 @@ The repository includes a small sample security note. Upload it:
 curl.exe -X POST "http://localhost:8000/documents" -F "file=@./examples/security_basics.md"
 ~~~
 
-Copy the returned `document_id` if you want to scope later requests to this document.
+Copy the returned \`document_id\` if you want to scope later requests to this document.
 
 Retrieve passages without a model call:
 
@@ -65,15 +65,17 @@ The optional cross-encoder reranker is a second-stage step. It scores the query 
 
 ## Project layout
 
-- `src/rag_engine/documents.py`: file parsing
-- `src/rag_engine/chunking.py`: chunk boundaries and overlap
-- `src/rag_engine/embeddings.py`: local embedding model
-- `src/rag_engine/retrieval.py`: semantic search, lexical search, fusion, reranking
-- `src/rag_engine/answering.py`: grounded answer generation
-- `src/rag_engine/api.py`: HTTP endpoints
-- `tests/`: unit tests that do not need a database or API key
+- \`src/rag_engine/documents.py\`: file parsing
+- \`src/rag_engine/chunking.py\`: chunk boundaries and overlap
+- \`src/rag_engine/embeddings.py\`: local embedding model
+- \`src/rag_engine/retrieval.py\`: semantic search, lexical search, fusion, reranking
+- \`src/rag_engine/answering.py\`: grounded answer generation
+- \`src/rag_engine/api.py\`: HTTP endpoints
+- \`tests/\`: unit tests that do not need a database or API key
 
 ## Development
+
+For linting and unit tests without installing PyTorch:
 
 ~~~powershell
 python -m venv .venv
@@ -81,6 +83,13 @@ python -m venv .venv
 pip install -e ".[dev]"
 pytest
 ruff check .
+~~~
+
+To run the API directly outside Docker, install the embedding extra too:
+
+~~~powershell
+pip install -e ".[dev,embeddings]"
+uvicorn rag_engine.api:app --reload
 ~~~
 
 ## Known gaps
