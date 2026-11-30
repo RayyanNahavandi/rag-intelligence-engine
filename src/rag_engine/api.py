@@ -72,6 +72,31 @@ async def upload_document(file: Annotated[UploadFile, File()]) -> dict[str, str 
     }
 
 
+@app.post("/retrieve")
+def retrieve(request: AskRequest) -> dict:
+    """Return ranked passages without calling an LLM, for evaluation and debugging."""
+    with SessionLocal() as session:
+        chunks: list[Chunk] = search_chunks(
+            session,
+            request.query,
+            top_k=request.top_k,
+            document_id=request.document_id,
+            rerank=request.rerank,
+        )
+        return {
+            "query": request.query,
+            "results": [
+                {
+                    "chunk_id": chunk.id,
+                    "filename": chunk.document.filename,
+                    "page_number": chunk.page_number,
+                    "content": chunk.content,
+                }
+                for chunk in chunks
+            ],
+        }
+
+
 @app.post("/ask", response_model=AskResponse)
 def ask(request: AskRequest) -> AskResponse:
     try:
