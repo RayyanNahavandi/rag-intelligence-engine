@@ -1,8 +1,8 @@
 from io import BytesIO
 from pathlib import PurePath
 
-from pypdf import PdfReader
 from docx import Document as WordDocument
+from pypdf import PdfReader
 
 
 SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
